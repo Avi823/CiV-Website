@@ -11,16 +11,17 @@
     <meta property="og:site_name" content="CiV">
     <meta property="og:title" content="CiV - Cybersecurity and Computer Science Community">
     <meta property="og:description" content="A for high-schoolers, by high-schoolers community with workshops, guest talks, hackathons, and learning resources. No prior knowledge required.">
-    <meta property="og:url" content="https://avi823.github.io/CiV-Website/">
-    <meta property="og:image" content="https://avi823.github.io/CiV-Website/favicon.png">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+    <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/favicon.png">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="CiV - Cybersecurity and Computer Science Community">
     <meta name="twitter:description" content="A for high-schoolers, by high-schoolers community with workshops, guest talks, hackathons, and learning resources.">
-    <meta name="twitter:image" content="https://avi823.github.io/CiV-Website/favicon.png">
+    <meta name="twitter:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/favicon.png">
 
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.x.x/css/jquery.terminal.min.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,6 +104,12 @@
             </div>
         </section>
 
+        <section class="faq">
+            <h2>FAQ</h2>
+            <p>Got questions? Open our terminal and run a command to find out who we are, who can join, and more ❤️‍🔥</p>
+            <button type="button" class="term-launch" id="faq-open">&gt;_ Open FAQ terminal</button>
+        </section>
+
         <section class="contact">
             <h2>Contact Us!</h2>
             <p>If you have any further questions regarding our organization or need help with anything feel free to email us!</p>
@@ -113,8 +120,19 @@
         </section>
     </main>
     </div>
+
+    <div class="term-modal" id="faq-modal" role="dialog" aria-modal="true" aria-labelledby="faq-title" hidden>
+        <div class="term-window">
+            <div class="term-bar">
+                <span class="term-title" id="faq-title">CiV Cyber - FAQ</span>
+                <button type="button" class="term-close" aria-label="Close FAQ terminal">&times;</button>
+            </div>
+            <div id="faq-terminal"></div>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.x.x/js/jquery.terminal.min.js"></script>
     <script src="blackhole.js"></script>
-    <script src="script.js"></script>
 </body>
 </html>

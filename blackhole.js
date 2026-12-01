@@ -237,7 +237,7 @@ function blackhole(element) {
 	function init(time){
 		context.fillStyle = 'rgba(25,25,25,1)';  // Initial clear of the canvas, to avoid an issue where it all gets too dark
 		context.fillRect(0, 0, cw, ch);
-		for(var i = 0; i < 500; i++){  // create 2500 stars
+		for(var i = 0; i < 500; i++){  // create 500 stars
 			new star();
 		}
 		loop();
@@ -260,7 +260,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
         temp.style.opacity = '0';
         document.body.appendChild(temp);
         temp.select();
-        document.execCommand('copy');
+        document.execCommand('copy');//i mean even though this is deprecated, it still works in most browsers
         document.body.removeChild(temp);
       }
       btn.textContent = 'Copied!';
@@ -275,3 +275,90 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
     }, 1500);
   });
 });
+
+//alr FAQ TERMINAL TIME ❤️‍🔥
+
+(function ()
+{	
+	//grabs the pieces of the page we need
+	var modal = document.getElementById('faq-modal');
+	var openBtn = document.getElementById('faq-open');
+
+	//if popup html or jquery terminal missing stop so site doesnt break
+	if (!modal || !openBtn || !window.jQuery || !jQuery.fn.terminal) return;
+
+	var closeBtn = modal.querySelector('.term-close');
+	var term = null;
+	var lastFocus = null;
+
+	// every command a visitor can type. the name on the left is what they type, and the function is what runs this.echo() prints a line in the terminal
+  // To add a command, add another entry here (and a button in the HTML if you want a shortcut).
+  var commands = {
+    help: function () {
+      this.echo('Available commands:');
+      this.echo('  whoami   who we are');
+      this.echo('  join     who can join');
+      this.echo('  recap    what we do, in short');
+      this.echo('  clear    clear the screen');
+    },
+    whoami: function () {
+      this.echo('CiV Cyber');
+      this.echo('A for high-schoolers, by high-schoolers cybersecurity and computer science community.');
+      this.echo('We provide resources, workshops, and events to help students build their skills and explore careers in these fields.');
+    },
+    join: function () {
+      this.echo('High-schoolers interested in computer science or a niche CS-adjacent extracurricular.');
+      this.echo('No prior knowledge required.');
+      this.echo('Beginner-friendly and welcoming.');
+      this.echo('To get started, join the CiV Discord (see the Socials section).');
+    },
+    recap: function () {
+      this.echo('> Workshops introducing cybersecurity to STEM under-resourced students');
+      this.echo('> Bimonthly hackathons and coding competitions with prizes');
+      this.echo('> Guest lectures from industry professionals and academics');
+      this.echo('> Learning resources shared with all students');
+      this.echo('> In-person hackathon + CTF planned for Fall 2027');
+      this.echo(''); // blank line
+      this.echo('Socials: Discord + Instagram');
+      this.echo('Email: civcybercs@gmail.com');
+    },
+    clear: function () {
+      this.clear(); // wipes the screen
+    }
+  };
+
+   function openModal() {
+    lastFocus = document.activeElement;// remember the button they clicked
+    modal.hidden = false;// show the popup
+    document.body.style.overflow = 'hidden'; // stop the page behind it from scrolling
+	if (!term) {
+		term = jQuery('#faq-terminal').terminal(commands, {
+        // Text shown at the top. [[;#98ffcc;]help] is the library's color syntax (makes "help" mint green).
+        	greetings: 'CiV Cyber Terminal [Version 1.0]\nType [[;#98ffcc;]help] to see the commands.\n',
+			prompt: 'C:\\CiV> ',
+			completion: true, // tab completion
+			checkArity: false, // don't require the exact number of arguments for commands
+		});
+	} else {
+		term.resize();
+	}
+	term.focus();
+   }
+
+   //run when the popup closes (x button, esc key, or clicking outside it)
+   function closeModal() {
+	if (term) term.disable(); // disable the terminal so it doesn't keep running in the background
+	modal.hidden = true; // hide the popup
+	document.body.style.overflow = ''; // allow the page to scroll again
+	if (lastFocus) lastFocus.focus(); // return focus to the button they clicked
+   }
+   openBtn.addEventListener('click', openModal);
+   closeBtn.addEventListener('click', closeModal);
+   modal.addEventListener('click', function (event) {
+	if (event.target === modal) closeModal(); // if they click outside the popup, close it
+   });
+
+  document.addEventListener('keydown', function (e) {
+    if (!modal.hidden && e.key === 'Escape') closeModal();
+  });
+})();
