@@ -188,49 +188,18 @@ header h1 {
 }
 
 /*button*/
-.discord-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--accent);
-  color: #111;
-  font-weight: 700;
-  text-decoration: none;
-  border-radius: 8px;
-  transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.discord-btn svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.discord-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(152, 255, 204, 0.25);
-}
-
-.centerHover:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-}
-
-@media (max-width: 600px) {
-  .main-content section { padding: 1.1rem; }
-}
-
+.discord-btn,
 .instagram-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 0.5rem;
   padding: 0.75rem 1.5rem;
   background: var(--accent);
   color: #111;
@@ -240,21 +209,46 @@ a:focus-visible {
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
+.discord-btn svg,
 .instagram-btn svg {
   width: 1.5rem;
   height: 1.5rem;
 }
 
+.discord-btn:hover,
 .instagram-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(152, 255, 204, 0.25);
 }
 
-.bi-instagram {
-  transform: translateY(3px);
+.copy-btn {
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.85rem;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.copy-btn:hover {
+  background: rgba(152, 255, 204, 0.12);
+}
+
+.copy-btn:active {
+  transform: scale(0.96);
+}
+
+.copy-btn.copied {
+  background: var(--accent);
+  color: #111;
 }
 
 .centerHover:focus-visible,
+.copy-btn:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;

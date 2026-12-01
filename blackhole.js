@@ -244,3 +244,34 @@ function blackhole(element) {
 	}
 	init();
 }
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  var originalText = btn.textContent;
+
+  btn.addEventListener('click', async function () {
+    var text = btn.dataset.copy;
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        var temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+    } catch (err) {
+      btn.textContent = 'Copy failed';
+    }
+
+    setTimeout(function () {
+      btn.textContent = originalText;
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+});
