@@ -290,18 +290,77 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
 	var closeBtn = modal.querySelector('.term-close');
 	var term = null;
 	var lastFocus = null;
+	var catActive = false;//for an easter egg im adding where the "cat" command changes everthing into cats instead of outputting text to the terminal 
+
+	function catTextNodes(){
+		var nodes = [];
+		var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+			acceptNode: function(node) {
+				var parent = node.parentElement;
+				if(!parent) return NodeFilter.FILTER_REJECT;
+				if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT; //skip blank space
+				//leave scripts and styles and terminal alone
+				if (parent.closest('script, style, noscript, #faq-modal, .catswap')) return NodeFilter.FILTER_REJECT; // fixed: this was FILTER_ACCEPT
+				return NodeFilter.FILTER_ACCEPT; // everything else gets turned into cats
+			}
+		});
+		while (walker.nextNode()) nodes.push(walker.currentNode);
+		return nodes;
+	}
+
+		function catify(node){//replaces one picee of text with cat pictures, one picture per word!
+		var original = node.nodeValue;
+		var span = document.createElement('span');
+		span.className = 'catswap';
+		// screen readers treat the whole thing as one picture and read the original text out loud
+		span.setAttribute('role', 'img');
+		span.setAttribute('aria-label', original.trim());
+		var pieces = original.split(/(['A-Za-z0-9']+)/);
+		pieces.forEach(function (piece) {
+			if (!piece) return;
+			if (/^[A-Za-z0-9']+$/.test(piece)) {
+				// its a word so swap it for goog
+				var img = document.createElement('img');
+				img.src = 'goog-cat.gif';
+				img.alt = '';
+				img.draggable = false;
+				span.appendChild(img);
+			} else {
+				// not a word: throw away the punctuation and symbols, keep only the spaces
+				// if nothing is left (like the "." in "gmail.com") use one space so the cats dont squish together
+				var spaces = piece.replace(/\S/g, '');
+				span.appendChild(document.createTextNode(spaces || ' '));
+			}
+		});
+		node.parentNode.replaceChild(span, node);
+	}
+	function catOn() {//turn all text into cat 
+		if (catActive) return;
+		catActive = true;
+
+		var site = document.querySelector('.site');
+		// people with reduce motion turned on skip the wait, and the CSS already skips the fade
+		var wait = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600;
+
+		site.classList.add('cat-fading'); // fades the whole page out
+		setTimeout(function () {
+			catTextNodes().forEach(catify);      // swap the text while nobody can see it
+			site.classList.remove('cat-fading'); // fades the page back in, now full of cats
+		}, wait);
+	}
 
 	// every command a visitor can type. the name on the left is what they type, and the function is what runs this.echo() prints a line in the terminal
-  // To add a command, add another entry here (and a button in the HTML if you want a shortcut).
+  // To add a command, add another entry here.
   var commands = {
     help: function () {
       this.echo('Available commands:');
-      this.echo('  whoami   who we are');
-      this.echo('  join     who can join');
-      this.echo('  recap    what we do, in short');
-      this.echo('  clear    clear the screen');
+      this.echo('  whoareyou   who we are');
+      this.echo('  join        who can join');
+      this.echo('  recap       what we do, in short');
+      this.echo('  upcoming    upcoming events');
+      this.echo('  clear       clear the screen');
     },
-    whoami: function () {
+    whoareyou: function () {
       this.echo('CiV Cyber');
       this.echo('A for high-schoolers, by high-schoolers cybersecurity and computer science community.');
       this.echo('We provide resources, workshops, and events to help students build their skills and explore careers in these fields.');
@@ -322,8 +381,36 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
       this.echo('Socials: Discord + Instagram');
       this.echo('Email: civcybercs@gmail.com');
     },
+    upcoming: function () {
+      this.echo('Upcoming Events:');
+      this.echo('  - CiV Cryptography Challenge Workshop With Prizes! (December 18)');
+      this.echo('  - CiV Advent Mini CTF With Prizes! (December 20-25)');
+      this.echo('  - CiV Game Night (December 26)');
+      this.echo('  - CiV NJ Dept. Homeland Security Guest Talk (Around Dec 28-31)');
+    },
     clear: function () {
       this.clear(); // wipes the screen
+    },
+    cat: function (file) {
+      // cat followed by anything (cat flag.txt, cat whatever) just gets countered
+      if (file !== undefined) {
+        this.echo('nice try, but thats not how this terminal works');
+        return;
+      }
+
+      // there's no undo, so if the cats are already out too bad 
+      if (catActive) {
+        this.echo('the site is already full of cats. refresh the page to undo.');
+        return;
+      }
+
+      // plain "cat" with nothing after it: close the terminal after a moment, then turn all the text into cats
+      this.echo('THIS IS MY TERMINAL. NO CAT COMMAND FOR YOU. We have some normal cats to give you instead (specifically some goog cats 👀)');
+      this.echo('catifying please wait 🥹');
+      setTimeout(function () {
+        closeModal();
+        catOn();
+      }, 2500); // 2.5 seconds
     }
   };
 
