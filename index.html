@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CiV - Cybersecurity and Computer Science Community!</title>
     <meta name="description" content="CiV is a for high-schoolers, by high-schoolers cybersecurity and computer science community with workshops, guest talks, hackathons, and learning resources.">
-    <meta name="theme-color" content="#191919">
+    <meta name="theme-color" content="#ede3d4">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CiV">
@@ -23,6 +23,12 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
 
+    <script>
+        if (localStorage.getItem('civ-theme') === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+        }
+    </script>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.x.x/css/jquery.terminal.min.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +41,7 @@
     </div>
     <div class="site">
     <header>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">Dark mode</button>
         <h1>Welcome to CiV - A Cybersecurity and Computer Science Community!</h1>
     </header>
 
@@ -59,7 +66,7 @@
                 </li>
                 <li class="event-card">
                     <div class="event-details">
-                        <p class="event-when">Dec 20&ndash;25</p>
+                        <p class="event-when">Dec 20-25</p>
                         <h4 class="event-title">Advent Mini CTF</h4>
                         <p class="event-description">A mini capture-the-flag with prizes, running December 20 through 25.</p>
                         <span class="event-tag">CTF</span>
@@ -67,7 +74,7 @@
                 </li>
                 <li class="event-card">
                     <div class="event-details">
-                        <p class="event-when">Dec 26&ndash;28 (still TBD)</p>
+                        <p class="event-when">Dec 26–28 (still TBD)</p>
                         <h4 class="event-title">Guest Talk: NJ Office of Homeland Security</h4>
                         <p class="event-description">A talk on careers from the NJ Office of Homeland Security. Exact date to be announced.</p>
                         <span class="event-tag">Guest Talk</span>

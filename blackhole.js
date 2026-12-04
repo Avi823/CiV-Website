@@ -449,3 +449,29 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
     if (!modal.hidden && e.key === 'Escape') closeModal();
   });
 })();
+
+// Dark / Light mode toggle
+(function () {
+  var toggleBtn = document.getElementById('theme-toggle');
+  if (!toggleBtn) return;
+
+  function syncThemeUI() {
+    var isDark = document.documentElement.dataset.theme === 'dark';
+    toggleBtn.textContent = isDark ? 'Light mode' : 'Dark mode';
+    toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  }
+
+  syncThemeUI();
+
+  toggleBtn.addEventListener('click', function () {
+    var isDark = document.documentElement.dataset.theme === 'dark';
+    if (isDark) {
+      delete document.documentElement.dataset.theme;
+      localStorage.setItem('civ-theme', 'light');
+    } else {
+      document.documentElement.dataset.theme = 'dark';
+      localStorage.setItem('civ-theme', 'dark');
+    }
+    syncThemeUI();
+  });
+})();

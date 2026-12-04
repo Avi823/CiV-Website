@@ -1,21 +1,24 @@
 html { height: 100%; }
 
+/* full screen overlay for the blackhole intro */
 #blackhole {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
-  height: 100dvh;
+  height: 100dvh; /* 100dvh stops mobile browser bars from cutting off the bottom */
   z-index: 100;
   display: flex;
   background-color: #000;
   transition: opacity 1s ease, visibility 1s;
 }
 
+/* lock scrolling until they actually click enter */
 html:not(.skip-intro) body:not(.entered) {
   overflow: hidden;
 }
 
+/* fade the intro out once entered */
 body.entered #blackhole {
   opacity: 0;
   visibility: hidden;
@@ -24,6 +27,7 @@ body.entered #blackhole {
 
 html.skip-intro #blackhole { display: none; }
 
+/* clickable ring in the middle of the blackhole */
 .centerHover {
   width: 255px;
   height: 255px;
@@ -59,6 +63,7 @@ html.skip-intro #blackhole { display: none; }
     position: relative;
     transition: all 500ms;
 
+    /* the little lines on either side of the enter text */
     &:before {
       content: '';
       display: inline-block;
@@ -82,6 +87,7 @@ html.skip-intro #blackhole { display: none; }
   }
 }
 
+/* canvas sits behind the enter button */
 #blackhole canvas {
   position: absolute;
   inset: 0;
@@ -93,149 +99,246 @@ html.skip-intro #blackhole { display: none; }
 }
 
 /* main website stuff below */
+/* default light mode colors (warm tan) */
 :root {
-  --bg: rgb(25, 25, 25);
-  --surface: #222;
-  --border: #333;
+  --bg: #ede3d4;
+  --surface: #fcfaf6;
+  --surface-alt: #f3ece0;
+  --surface-hover: #ffffff;
+  --border: #d4c7b4;
+  --text: #1c1915;
+  --muted: #5c5449;
+  --accent: #1c1915;
+  --accent-hover: #3b342c;
+  --accent-subtle: #5c5449;
+  --btn-text: #ffffff;
+}
+
+/* dark mode colors when the toggle gets clicked */
+html[data-theme="dark"] {
+  --bg: #191919;
+  --surface: #222222;
+  --surface-alt: #2a2a2a;
+  --surface-hover: #323232;
+  --border: #383838;
   --text: #e7e7e7;
   --muted: #a0a0a0;
   --accent: #98ffcc;
+  --accent-hover: #7ee8b5;
+  --accent-subtle: #98ffcc;
+  --btn-text: #111111;
 }
 
 /*text + formatting*/
 body {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(152, 255, 204, 0.10) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
   color: var(--text);
   font-family: "Epilogue", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
 }
 
-a { color: var(--accent); }
+/* keep links underlined so u can actually tell theyre clickable in light mode */
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--muted);
+}
 
 h1, h2 {
   font-family: "Epilogue", system-ui, sans-serif;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
+/* extra top padding gives the theme button room so it doesnt hit the title */
 header {
+  position: relative;
   text-align: center;
-  padding: 4rem 1.5rem 2rem;
-  background:
-    radial-gradient(rgba(152, 255, 204, 0.10) 1.5px, transparent 1.5px) 0 0 / 18px 18px,
-    linear-gradient(180deg, #0f1a15 0%, var(--bg) 100%);
+  padding: 4.5rem 1.5rem 1.75rem;
 }
 
+/* dark/light mode pill in the top right */
+.theme-toggle {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--border);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* clamp scales the title smoothly between phone and desktop screens */
 header h1 {
-  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-size: clamp(1.75rem, 4vw, 2.7rem);
   max-width: 800px;
   margin: 0 auto;
-  color: var(--accent);
+  color: var(--text);
+  line-height: 1.2;
 }
 
+/* main content column */
 .main-content {
-  max-width: 900px;
+  max-width: 880px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  padding: 1.5rem 1.25rem 4.5rem;
   display: grid;
   gap: 1.5rem;
 }
 
+/* cards for each section, solid bottom shadow so it looks cool ❤️‍🔥 */
 .main-content section {
-  background: rgba(34, 34, 34, 0.92);
-  border: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 1.5rem 1.75rem;
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.65rem 1.85rem;
+  box-shadow: 0 3px 0 var(--border);
 }
 
 .main-content h2 {
   margin-top: 0;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
+  color: var(--text);
 }
 
+/* little > before every section heading */
 .main-content h2::before {
   content: "> ";
-  color: var(--accent);
+  color: var(--accent-subtle);
 }
 
 .activities ul { padding-left: 1.2rem; }
 .activities li { margin-bottom: 0.5rem; }
+
+/* resource category labels (Programming, Cybersecurity, etc) */
+.resources p {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 1.1rem 0 0.5rem;
+}
+
+/* keep the intro sentence normal size/weight */
+.resources > p:first-of-type {
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--text);
+  margin-top: 0;
+}
 
 .resources ul {
   list-style: none;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
+/* circularish links for the learning resources */
 .resources a {
   display: inline-block;
-  padding: 0.4rem 0.9rem;
+  padding: 0.4rem 0.95rem;
+  background-color: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: 999px;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.95rem;
   text-decoration: none;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .resources a:hover {
-  background: rgba(152, 255, 204, 0.1);
+  background-color: var(--accent);
   border-color: var(--accent);
+  color: var(--btn-text);
 }
 
-/*button*/
+/*buttons*/
 .social-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
 }
 
+/* discord + insta buttons */
 .discord-btn,
 .instagram-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--accent);
-  color: #111;
+  padding: 0.75rem 1.4rem;
+  background-color: var(--accent);
+  color: var(--btn-text);
   font-weight: 700;
   text-decoration: none;
   border-radius: 8px;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .discord-btn svg,
 .instagram-btn svg {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 .discord-btn:hover,
 .instagram-btn:hover {
+  background-color: var(--accent-hover);
+  color: var(--btn-text);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(152, 255, 204, 0.25);
 }
 
+/* email copy button */
 .copy-btn {
   margin-left: 0.5rem;
   padding: 0.25rem 0.85rem;
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 999px;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, transform 0.15s;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .copy-btn:hover {
-  background: rgba(152, 255, 204, 0.12);
+  border-color: var(--accent);
+  background-color: var(--surface-hover);
 }
 
 .copy-btn:active {
@@ -243,27 +346,32 @@ header h1 {
 }
 
 .copy-btn.copied {
-  background: var(--accent);
-  color: #111;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-text);
 }
 
+/* button that opens the faq terminal */
 .term-launch {
-  padding: 0.6rem 1.1rem;
-  background: #0c0c0c;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 6px;
+  padding: 0.65rem 1.15rem;
+  background-color: var(--surface-alt);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
   font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 1rem;
+  font-size: 0.98rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, box-shadow 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .term-launch:hover {
-  background: rgba(152, 255, 204, 0.1);
-  box-shadow: 0 0 18px rgba(152, 255, 204, 0.2);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-text);
 }
 
+/* dark backdrop behind the terminal popup */
 .term-modal {
   position: fixed;
   inset: 0;
@@ -272,77 +380,87 @@ header h1 {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.7);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .term-modal[hidden] { display: none; }
 
+/* actual terminal window box */
 .term-window {
   width: min(760px, 100%);
   max-height: min(80vh, 640px);
   display: flex;
   flex-direction: column;
-  background: #0c0c0c;
-  border: 1px solid #444;
+  background: #171513;
+  border: 1.5px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
   font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
 }
 
+/* top title bar of the terminal */
 .term-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-left: 0.9rem;
-  background: #1f1f1f;
-  color: #ccc;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
   font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .term-close {
   width: 46px;
   height: 36px;
   background: transparent;
-  color: #ccc;
+  color: var(--muted);
   border: 0;
   font-size: 1.4rem;
   cursor: pointer;
 }
 
+/* red close button hover like windows */
 .term-close:hover {
-  background: #c42b1c;
+  background: #e11d48;
   color: #fff;
 }
 
+/* jquery terminal custom css variables */
 #faq-terminal {
   height: min(50vh, 380px);
-  --background: #0c0c0c;
-  --color: #cccccc;
+  --background: #171513;
+  --color: #ece6dd;
   --font: "Cascadia Mono", Consolas, "Courier New", monospace;
   --size: 1;
 }
 
+/* keyboard focus rings so tabbing around actually shows where u are */
 .centerHover:focus-visible,
 .copy-btn:focus-visible,
+.theme-toggle:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
+/* turn off animations if the user has reduced motion on in their OS */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
 
+/* slightly tighter padding on phones */
 @media (max-width: 600px) {
-  .main-content section { padding: 1.1rem; }
+  .main-content section { padding: 1.2rem; }
 }
 
+/* upcoming/recent events subheadings */
 .events-label {
-  margin: 1.25rem 0 0.6rem;
-  font-size: 0.85rem;
+  margin: 1.25rem 0 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -353,18 +471,19 @@ a:focus-visible {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.75rem;
+  gap: 0.8rem;
 }
 
+/* individual event boxes */
 .event-card {
   display: flex;
   gap: 1rem;
   align-items: stretch;
-  padding: 0.9rem 1rem;
-  background: rgba(255, 255, 255, 0.03);
+  padding: 1rem 1.15rem;
+  background-color: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: 8px;
-  transition: border-color 0.2s, transform 0.15s;
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
 .event-card:hover {
@@ -375,27 +494,32 @@ a:focus-visible {
 .event-details h4 {
   margin: 0 0 0.3rem;
   font-size: 1.05rem;
+  color: var(--text);
 }
 
 .event-details p {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.55rem;
+  color: var(--muted);
 }
 
 .event-details .event-when {
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.25rem;
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-subtle);
 }
 
+/* workshop / ctf / guest talk badges */
 .event-tag {
   display: inline-block;
-  padding: 0.1rem 0.65rem;
+  padding: 0.15rem 0.65rem;
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
   font-size: 0.75rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -404,11 +528,13 @@ a:focus-visible {
   color: var(--muted);
 }
 
+/* dim past events a little bit */
 .event-past .event-title,
 .event-past .event-description {
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
+/* easter egg: goog cat 🥹*/
 .catswap img {
   height: 1.75rem;
   width: auto;
