@@ -6,25 +6,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CiV - Cybersecurity and Computer Science Community!</title>
-    <meta name="description" content="CiV is a for high-schoolers, by high-schoolers cybersecurity and computer science community with workshops, guest talks, hackathons, and learning resources.">
-    <meta name="theme-color" content="#ede3d4">
+    <meta name="description" content="CiV is a cybersecurity and computer science community for high-schoolers, run by high-schoolers. Workshops, guest talks, hackathons, and beginner-friendly learning resources.">
+    <meta name="theme-color" content="#191919">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CiV">
     <meta property="og:title" content="CiV - Cybersecurity and Computer Science Community">
     <meta property="og:description" content="A for high-schoolers, by high-schoolers community with workshops, guest talks, hackathons, and learning resources. No prior knowledge required.">
     <meta property="og:url" content="https://civ-cyber-cs.vercel.app/">
-    <meta property="og:image" content="https://civ-cyber-cs.vercel.app/favicon.png">
+    <meta property="og:image" content="https://github.com/Avi823/CiV-Website/blob/main/favicon.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="CiV - Cybersecurity and Computer Science Community">
-    <meta name="twitter:description" content="A for high-schoolers, by high-schoolers community with workshops, guest talks, hackathons, and learning resources.">
-    <meta name="twitter:image" content="https://civ-cyber-cs.vercel.app/favicon.png">
+    <meta name="twitter:description" content="A cybersecurity and CS community for high-schoolers, run by high-schoolers. Workshops, guest talks, hackathons, and learning resources.">
+    <meta name="twitter:image" content="https://github.com/Avi823/CiV-Website/blob/main/favicon.png">
 
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
 
     <script>
-        if (localStorage.getItem('civ-theme') === 'dark') {
+        try {
+            if (localStorage.getItem('civ-theme') !== 'light') {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        } catch (e) {
             document.documentElement.dataset.theme = 'dark';
         }
     </script>
@@ -41,7 +45,7 @@
     </div>
     <div class="site">
     <header>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">Dark mode</button>
+        <button type="button" class="theme-toggle" id="theme-toggle">Light mode</button>
         <h1>Welcome to CiV - A Cybersecurity and Computer Science Community!</h1>
     </header>
 
@@ -55,36 +59,46 @@
             <h2>Events and Highlights</h2>
 
             <h3 class="events-label">Upcoming Events</h3>
-            <ul class="event-list">
-                <li class="event-card">
+            <p class="events-empty" id="events-empty" hidden>No upcoming events right now. More coming soon!</p>
+            <ul class="event-list" id="events-upcoming">
+                <li class="event-card" data-end="2026-12-18">
                     <div class="event-details">
                         <p class="event-when">Dec 18</p>
                         <h4 class="event-title">CiV Cryptography Workshop</h4>
                         <p class="event-description">Join us for an interactive workshop where we will introduce the basics of cryptography, including encryption techniques and their applications.</p>
-                        <span class="event-tag">Workshop</span>
+                        <div class="event-meta">
+                            <span class="event-tag">Workshop</span>
+                            <a class="event-join" href="https://discord.gg/UEUUg5A8Tx" target="_blank" rel="noopener">Sign up and get details in our Discord</a>
+                        </div>
                     </div>
                 </li>
-                <li class="event-card">
+                <li class="event-card" data-end="2026-12-25">
                     <div class="event-details">
                         <p class="event-when">Dec 20-25</p>
                         <h4 class="event-title">Advent Mini CTF</h4>
                         <p class="event-description">A mini capture-the-flag with prizes, running December 20 through 25.</p>
-                        <span class="event-tag">CTF</span>
+                        <div class="event-meta">
+                            <span class="event-tag">CTF</span>
+                            <a class="event-join" href="https://discord.gg/UEUUg5A8Tx" target="_blank" rel="noopener">Sign up and get details in our Discord</a>
+                        </div>
                     </div>
                 </li>
-                <li class="event-card">
+                <li class="event-card" data-end="2026-12-31">
                     <div class="event-details">
-                        <p class="event-when">Dec 26–28 (still TBD)</p>
+                        <p class="event-when">Dec 28-31 (still TBD)</p>
                         <h4 class="event-title">Guest Talk: NJ Office of Homeland Security</h4>
                         <p class="event-description">A talk on careers from the NJ Office of Homeland Security. Exact date to be announced.</p>
-                        <span class="event-tag">Guest Talk</span>
+                        <div class="event-meta">
+                            <span class="event-tag">Guest Talk</span>
+                            <a class="event-join" href="https://discord.gg/UEUUg5A8Tx" target="_blank" rel="noopener">Sign up and get details in our Discord</a>
+                        </div>
                     </div>
                 </li>
             </ul>
 
             <h3 class="events-label">Recent Events</h3>
-            <ul class="event-list">
-                <li class="event-card event-past">
+            <ul class="event-list" id="events-recent">
+                <li class="event-card event-past" data-end="2026-11-30">
                     <div class="event-details">
                         <p class="event-when">Nov 2026</p>
                         <h4 class="event-title">CiV x MIT Lincoln Laboratory Talk</h4>

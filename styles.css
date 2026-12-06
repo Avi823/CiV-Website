@@ -511,7 +511,7 @@ a:focus-visible {
   color: var(--accent-subtle);
 }
 
-/* workshop / ctf / guest talk badges */
+/* workshop/ctf /guest talk badges */
 .event-tag {
   display: inline-block;
   padding: 0.15rem 0.65rem;
@@ -523,12 +523,45 @@ a:focus-visible {
   color: var(--muted);
 }
 
+/*badge + sign up link sit side by side and wrap onto two lines on phones */
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* sign up link on each upcoming event*/
+.event-join {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.event-join:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-text);
+}
+
+/*finished events dont need a sign up link*/
+.event-past .event-join {
+  display: none;
+}
+
 .events-note {
   margin: 1rem 0 0;
   color: var(--muted);
 }
 
-/* dim past events a little bit */
+/* dim past events a little bit*/
 .event-past .event-title,
 .event-past .event-description {
   opacity: 0.75;

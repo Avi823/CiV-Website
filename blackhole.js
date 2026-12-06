@@ -381,12 +381,26 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
       this.echo('Socials: Discord + Instagram');
       this.echo('Email: civcybercs@gmail.com');
     },
-    upcoming: function () {
+	upcoming: function () {
+      // reads the event cards on the page so this always matches what visitors see
+      var cards = document.querySelectorAll('#events-upcoming .event-card');
+      if (!cards.length) {
+        this.echo('No upcoming events right now. More coming soon!');
+        return;
+      }
+
+      // after the cat easter egg the text is swapped for pictures, so read the saved original text if it's there
+      function readText(el) {
+        var swap = el.querySelector('.catswap');
+        return (swap ? swap.getAttribute('aria-label') : el.textContent).trim();
+      }
+
       this.echo('Upcoming Events:');
-      this.echo('  - CiV Cryptography Challenge Workshop With Prizes! (December 18)');
-      this.echo('  - CiV Advent Mini CTF With Prizes! (December 20-25)');
-      this.echo('  - CiV Game Night (December 26)');
-      this.echo('  - CiV NJ Dept. Homeland Security Guest Talk (Around Dec 28-31)');
+      for (var i = 0; i < cards.length; i++) {
+        var when = readText(cards[i].querySelector('.event-when'));
+        var title = readText(cards[i].querySelector('.event-title'));
+        this.echo('  - ' + when + '  ' + title);
+      }
     },
     clear: function () {
       this.clear(); // wipes the screen
@@ -455,10 +469,13 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   var toggleBtn = document.getElementById('theme-toggle');
   if (!toggleBtn) return;
 
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
   function syncThemeUI() {
     var isDark = document.documentElement.dataset.theme === 'dark';
     toggleBtn.textContent = isDark ? 'Light mode' : 'Dark mode';
-    toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    // colors the phone browser bar to match the page
+    if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#191919' : '#ede3d4');
   }
 
   syncThemeUI();
@@ -467,11 +484,42 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
     var isDark = document.documentElement.dataset.theme === 'dark';
     if (isDark) {
       delete document.documentElement.dataset.theme;
-      localStorage.setItem('civ-theme', 'light');
     } else {
       document.documentElement.dataset.theme = 'dark';
-      localStorage.setItem('civ-theme', 'dark');
     }
+    // saving can fail in some private browsing modes, so dont let that break the toggle
+    try {
+      localStorage.setItem('civ-theme', isDark ? 'light' : 'dark');
+    } catch (e) {}
     syncThemeUI();
   });
+})();
+
+(function (){
+	var upcoming = document.getElementById('events-upcoming');
+	var recent = document.getElementById('events-recent');
+	if (!upcoming || !recent) return;
+	var now = new Date();
+	var today = now.getFullYear() + '-' + String(now.getMonth() +1).padStart(2, '0') +'-' + String(now.getDate()).padStart(2, '0');
+
+	var moved = false;
+	upcoming.querySelectorAll('.event-card[data-end]').forEach(function (card) {
+		if (card.dataset.end < today){
+			card.classList.add('event-past');
+			recent.appendChild(card);
+			moved = true;
+		}
+	});
+
+	if (moved){
+		var cards = Array.prototype.slice.call(recent.querySelectorAll('.event-card'));
+		cards.sort(function(a,b){
+			return (b.dataset.end || '').localeCompare(a.dataset.end || '');
+		});
+		cards.forEach(function (card){
+			recent.appendChild(card);
+		});
+	}
+	var empty = document.getElementById('events-empty');
+	if (empty) empty.hidden = upcoming.children.length>0;
 })();
